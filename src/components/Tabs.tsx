@@ -47,6 +47,21 @@ const useTabs = () => {
   return context;
 };
 
+/*
+  <Tabs id="my-tabs">
+    <TabList>
+      <Tab title={"tab 2"} />
+      <Tab title={"tab 4"} />
+      <Tab title={"tab 3"} />
+      <Tab title={"tab 1"} />
+    </TabList>
+    <TabPanel>Some info in tab panel 2</TabPanel>
+    <TabPanel>Some info in tab panel 3</TabPanel>
+    <TabPanel>Some info in tab panel 4</TabPanel>
+    <TabPanel>Some info in tab panel 1</TabPanel>
+  </Tabs>
+*/
+
 export const Tabs = ({ children, id }: { children: ReactNode; id: string }) => {
   const childrenArray = Children.toArray(children);
   const [tabList, ...tabPanels] = childrenArray;
@@ -89,7 +104,6 @@ export const TabList = ({
     <StyledTabsContainer orientation={orientation} role={"tablist"}>
       {tabs.map((child, index) => {
         const isSelected = index === currentIndex;
-
         return (
           <tabsContext.Provider
             key={index}
@@ -108,7 +122,6 @@ export const TabList = ({
 
 export const Tab = ({ title }: { title: string }) => {
   const tabAttributes = useTabs();
-
   return (
     <>
       <StyledTab role={"tab"} {...tabAttributes} id={title}>
