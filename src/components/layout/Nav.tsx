@@ -1,9 +1,9 @@
 import { useState } from "react";
-import { Link } from "react-router-dom";
+import { Link } from "react-router";
 import styled from "styled-components";
 import menuImage from "../../images/menu.svg";
 
-const isDev = process.env.NODE_ENV === "development";
+const isDev = import.meta.env.DEV;
 
 const Nav = () => {
   const [menuVisibility, setMenuVisibility] = useState(false);

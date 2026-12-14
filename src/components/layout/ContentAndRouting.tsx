@@ -3,7 +3,7 @@ import Home from "../pages/Home";
 import Contact from "../pages/Contact";
 import MySkills from "../pages/MySkills";
 import Header from "./Header";
-import { Route, Routes } from "react-router-dom";
+import { Route, Routes } from "react-router";
 import styled from "styled-components";
 import AboutMe from "../pages/AboutMe";
 import { Playground } from "../pages/Playground";
